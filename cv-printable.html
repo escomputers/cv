@@ -47,6 +47,28 @@
 
         @page {
           size: A4;
+          margin: 5mm;
+        }
+
+        /* The page margin already supplies the outer gutter. Keep the
+           Bootstrap spacing between adjacent columns. */
+        .app-main .app-content-header,
+        .app-content,
+        .app-header > .container-fluid,
+        .app-main .container-fluid {
+          padding-inline: 0;
+        }
+
+        .container-fluid > .row {
+          margin-inline: 0;
+        }
+
+        .container-fluid > .row > :first-child {
+          padding-left: 0;
+        }
+
+        .container-fluid > .row > :last-child {
+          padding-right: 0;
         }
 
         /* Replace fixed-height print spacers with deterministic page-break rules. */
@@ -95,6 +117,11 @@
 
         .timeline > div {
           margin-bottom: 10px;
+        }
+
+        /* Fit both Skills Map columns on one page at the existing font size. */
+        .skills-map .table-sm > tbody > tr > td {
+          padding-block: 0.1875rem;
         }
       }
 
@@ -173,46 +200,54 @@
             <!--begin::Profile section-->
             <div class="col-5 border-end pe-4">
               <div class="card card-primary card-outline">
-                <div class="card-body box-profile">
+                <div class="card-body box-profile px-1">
                   <div class="text-center">
                     <img class="user-image rounded-circle img-fluid"
                       src="static/images/profile_pic_resized.jpg"
                       alt="Profile picture" />
                   </div>
 
-                  <h3 class="profile-username text-center mt-3">Emiliano
+                  <h3 class="profile-username text-center mt-2">Emiliano
                     Spada</h3>
 
-                  <p class="text-muted text-center">
+                  <p class="d-flex align-items-center justify-content-center gap-2 fw-semibold mb-1">
+                    <img src="static/images/kubestronaut.png" alt="" width="24"
+                      height="24" class="object-fit-contain">
+                    CNCF Kubestronaut
+                  </p>
+
+                  <p class="text-muted text-center fs-7">
                     Cloud Native Engineer - Python Developer
                   </p>
 
                   <ul
-                    class="list-group list-group-flush mb-3 text-md-start text-center">
+                    class="list-group list-group-flush mb-2 text-md-start text-center">
                     <li
-                      class="list-group-item d-flex align-items-center gap-2 justify-content-md-start justify-content-center">
+                      class="list-group-item py-1 d-flex align-items-center gap-2 justify-content-md-start justify-content-center">
                       <i class="fa-brands fa-linkedin fa-lg"></i>
                       <a
                         href="https://www.linkedin.com/in/emiliano-spada/?locale=en_US"
+                        target="_blank"
                         class="alert-link">LinkedIn</a>
                     </li>
 
                     <li
-                      class="list-group-item d-flex align-items-center gap-2 justify-content-md-start justify-content-center">
+                      class="list-group-item py-1 d-flex align-items-center gap-2 justify-content-md-start justify-content-center">
                       <i class="fa-brands fa-github fa-lg"></i>
                       <a href="https://github.com/escomputers"
+                        target="_blank"
                         class="alert-link">GitHub</a>
                     </li>
 
                     <li
-                      class="list-group-item d-flex align-items-center gap-2 justify-content-md-start justify-content-center">
+                      class="list-group-item py-1 d-flex align-items-center gap-2 justify-content-md-start justify-content-center">
                       <i class="fa-solid fa-envelope fa-lg"></i>
                       <a href="mailto:spadae@proton.me"
                         class="alert-link">spadae@proton.me</a>
                     </li>
 
                     <li
-                      class="list-group-item d-flex align-items-center gap-2 justify-content-md-start justify-content-center">
+                      class="list-group-item py-1 d-flex align-items-center gap-2 justify-content-md-start justify-content-center">
                       <i class="fa-solid fa-phone-flip fa-lg"></i>
                       <a href="tel:+393936926490"
                         class="alert-link">+393936926490</a>
@@ -244,7 +279,7 @@
               <div class="card card-primary card-outline">
 
                 <div class="card-header">
-                  <h3 class="card-title mb-0">Presentation</h3>
+                  <h3 class="card-title cv-section-title fw-semibold mb-0">Presentation</h3>
                 </div>
 
                 <div class="card-body">
@@ -324,101 +359,120 @@
           <!--begin::Container-->
           <div class="container-fluid">
 
-            <!--begin::Certifications section-->
+            <!--begin::Certifications and Recognitions section-->
             <div class="row">
               <div class="col-12">
                 <div class="card card-primary card-outline">
-                  <div class="card-header">
-                    <h3 class="card-title mb-0">Certifications</h3>
+                  <div class="card-header py-2">
+                    <h3 class="cv-section-title fw-medium fs-4 mb-0">Certifications &amp; Recognitions</h3>
                   </div>
-                  <div class="card-body">
-                    <ul class="list-group list-group-flush">
-                      <!-- CKA -->
-                      <li class="list-group-item d-flex align-items-center">
-                        <img src="static/images/cka.png" alt="" width="48"
-                          height="48" class="me-3 object-fit-contain">
+                  <div class="card-body py-0">
+                    <ul class="list-group list-group-flush lh-sm">
+                      <!-- Kubestronaut -->
+                      <li class="list-group-item d-flex align-items-start gap-3 py-1 print-avoid-break">
+                        <a
+                          href="https://www.credly.com/badges/d03eb7db-62ff-4f21-8da9-02bfd28c1603/public_url"
+                          target="_blank" class="d-inline-flex flex-shrink-0">
+                          <img src="static/images/kubestronaut.png"
+                            alt="CNCF Kubestronaut badge" width="80" height="80"
+                            class="object-fit-contain">
+                        </a>
                         <div>
+                          <div>
+                            <a
+                              href="https://www.credly.com/badges/d03eb7db-62ff-4f21-8da9-02bfd28c1603/public_url"
+                              target="_blank" class="fw-bold text-decoration-none">CNCF Kubestronaut</a>
+                          </div>
+                          <div class="text-muted small mb-1">
+                            Cloud Native Computing Foundation (CNCF) &mdash; December 2026
+                          </div>
+                          <p class="mb-1">
+                            Recognized by CNCF for holding active Kubernetes and cloud native
+                            certifications covering cluster administration, application development,
+                            and security.
+                          </p>
                           <a
-                            href="https://drive.google.com/file/d/1sgiW297dyVpbQTCk8ZJ03R72NrjeDq8n/view?usp=sharing"
-                            class="fw-bold text-decoration-none"
-                            target="_blank">
-                            Certified Kubernetes Administrator (CKA)
-                          </a>
-                          <div class="text-muted small">Score: 91%</div>
+                            href="https://www.credly.com/badges/d03eb7db-62ff-4f21-8da9-02bfd28c1603/public_url"
+                            target="_blank" class="small">Verify on Credly</a>
                         </div>
+                      </li>
+
+                      <!-- CKA -->
+                      <li class="list-group-item d-flex align-items-center py-0 print-avoid-break">
+                        <img src="static/images/cka.png" alt="" width="48"
+                          height="48" class="me-3 object-fit-contain flex-shrink-0">
+                        <a
+                          href="https://drive.google.com/file/d/1sgiW297dyVpbQTCk8ZJ03R72NrjeDq8n/view?usp=sharing"
+                          class="small fw-bold text-decoration-none"
+                          target="_blank">
+                          Certified Kubernetes Administrator (CKA)
+                        </a>
+                        <span class="ms-auto ps-2 text-muted small text-nowrap">Score: 91%</span>
                       </li>
 
                       <!-- CKAD -->
-                      <li class="list-group-item d-flex align-items-center">
+                      <li class="list-group-item d-flex align-items-center py-0 print-avoid-break">
                         <img src="static/images/ckad.png" alt="" width="48"
-                          height="48" class="me-3 object-fit-contain">
-                        <div>
-                          <a
-                            href="https://drive.google.com/file/d/1E_BxxKfaN3ZZobv_OZrm-F-2wUYYLEUp/view?usp=sharing"
-                            class="fw-bold text-decoration-none"
-                            target="_blank">
-                            Certified Kubernetes Application Developer (CKAD)
-                          </a>
-                          <div class="text-muted small">Score: 81%</div>
-                        </div>
+                          height="48" class="me-3 object-fit-contain flex-shrink-0">
+                        <a
+                          href="https://drive.google.com/file/d/1E_BxxKfaN3ZZobv_OZrm-F-2wUYYLEUp/view?usp=sharing"
+                          class="small fw-bold text-decoration-none"
+                          target="_blank">
+                          Certified Kubernetes Application Developer (CKAD)
+                        </a>
+                        <span class="ms-auto ps-2 text-muted small text-nowrap">Score: 81%</span>
                       </li>
 
                       <!-- CKS -->
-                      <li class="list-group-item d-flex align-items-center">
+                      <li class="list-group-item d-flex align-items-center py-0 print-avoid-break">
                         <img src="static/images/cks.png" alt="" width="48"
-                          height="48" class="me-3 object-fit-contain">
-                        <div>
-                          <a
-                            href="https://drive.google.com/file/d/15XT8kmUQS2NEUuRoz-qS15N5Tj9I02jy/view?usp=sharing"
-                            class="fw-bold text-decoration-none"
-                            target="_blank">
-                            Certified Kubernetes Security Specialist (CKS)
-                          </a>
-                          <div class="text-muted small">Score: 87%</div>
-                        </div>
+                          height="48" class="me-3 object-fit-contain flex-shrink-0">
+                        <a
+                          href="https://drive.google.com/file/d/15XT8kmUQS2NEUuRoz-qS15N5Tj9I02jy/view?usp=sharing"
+                          class="small fw-bold text-decoration-none"
+                          target="_blank">
+                          Certified Kubernetes Security Specialist (CKS)
+                        </a>
+                        <span class="ms-auto ps-2 text-muted small text-nowrap">Score: 87%</span>
                       </li>
 
                       <!-- KCSA -->
-                      <li class="list-group-item d-flex align-items-center">
+                      <li class="list-group-item d-flex align-items-center py-0 print-avoid-break">
                         <img src="static/images/kcsa.png" alt="" width="48"
-                          height="48" class="me-3 object-fit-contain">
-                        <div>
-                          <a
-                            href="https://drive.google.com/file/d/1SKaQEf8WyHzwnx0aHIvWmReM4zKpP8_t/view?usp=sharing"
-                            class="fw-bold text-decoration-none"
-                            target="_blank">
-                            Kubernetes and Cloud Native Security Associate (KCSA)
-                          </a>
-                          <div class="text-muted small">Score: 90%</div>
-                        </div>
+                          height="38" class="me-3 object-fit-contain flex-shrink-0">
+                        <a
+                          href="https://drive.google.com/file/d/1SKaQEf8WyHzwnx0aHIvWmReM4zKpP8_t/view?usp=sharing"
+                          class="small fw-bold text-decoration-none"
+                          target="_blank">
+                          Kubernetes and Cloud Native Security Associate (KCSA)
+                        </a>
+                        <span class="ms-auto ps-2 text-muted small text-nowrap">Score: 90%</span>
                       </li>
 
                       <!-- KCNA -->
-                      <li class="list-group-item d-flex align-items-center">
+                      <li class="list-group-item d-flex align-items-center py-0 print-avoid-break">
                         <img src="static/images/kcna.png" alt="" width="48"
-                          height="48" class="me-3 object-fit-contain">
-                        <div>
-                          <a
-                            href="https://drive.google.com/file/d/1CO6wGPLSx4OzrgK-L7pmXQQ7RZDZ3kuT/view?usp=sharing"
-                            class="fw-bold text-decoration-none"
-                            target="_blank">
-                            Kubernetes and Cloud Native Associate (KCNA)
-                          </a>
-                          <div class="text-muted small">Score: 100%</div>
-                        </div>
+                          height="44" class="me-3 object-fit-contain flex-shrink-0">
+                        <a
+                          href="https://drive.google.com/file/d/1CO6wGPLSx4OzrgK-L7pmXQQ7RZDZ3kuT/view?usp=sharing"
+                          class="small fw-bold text-decoration-none"
+                          target="_blank">
+                          Kubernetes and Cloud Native Associate (KCNA)
+                        </a>
+                        <span class="ms-auto ps-2 text-muted small text-nowrap">Score: 100%</span>
                       </li>
 
                     </ul>
                   </div>
                 </div>
               </div>
-              <!--end::Certifications section-->
+              <!--end::Certifications and Recognitions section-->
 
             </div>
 <!--begin::Work Experience header-->
             <div class="row work-experience-header print-page-break-before">
               <div class="col mt-5">
-                <h3 class="mb-0">Work Experience</h3>
+                <h3 class="cv-section-title fw-medium mb-0">Work Experience</h3>
               </div>
             </div>
             <!--end::Work Experience header-->
@@ -448,15 +502,16 @@
                     <div class="timeline-item">
                       <h3 class="timeline-header">
                         <a
-                          href="https://makeamark.spindox.it/en/spindox-make-a-mark/">Spindox
+                          href="https://makeamark.spindox.it/en/spindox-make-a-mark/"
+                          target="_blank">Spindox
                           S.p.A.</a>
                         &nbsp; Cloud Native Engineer
                       </h3>
 
-                      <div class="timeline-body">
+                      <div class="timeline-body lh-sm">
 
                         <p class="text-muted mb-1">
-                          <span class="badge bg-secondary me-1">Client: Carnival
+                          <span class="badge client-badge bg-secondary me-1">Client: Carnival
                             Corporation</span>
                           World's largest cruise company
                         </p>
@@ -573,18 +628,19 @@
                     <i class="timeline-icon text-bg-success"></i>
                     <div class="timeline-item">
                       <h3 class="timeline-header">
-                        <a href="https://www.kiratech.it/en/">Kiratech
+                        <a href="https://www.kiratech.it/en/"
+                          target="_blank">Kiratech
                           S.p.A.</a> &nbsp; Cloud Native Engineer
                       </h3>
 
-                      <div class="timeline-body">
+                      <div class="timeline-body lh-sm">
                         <ul class="list-group">
 
                           <!--begin::customer-->
                           <li class="list-group-item">
                             <p class="text-muted mb-1">
                               <span
-                                class="badge bg-secondary me-1 badge-wrap">Client:
+                                class="badge client-badge bg-secondary me-1 badge-wrap">Client:
                                 Intesa San Paolo S.p.A.</span>
                               One of the largest European banking groups
                             </p>
@@ -643,7 +699,7 @@
                           <!--begin::customer-->
                           <li class="list-group-item">
                             <p class="text-muted mb-1">
-                              <span class="badge bg-secondary me-1 badge-wrap">
+                              <span class="badge client-badge bg-secondary me-1 badge-wrap">
                                 Client: YOOX Net-a-Porter Group S.p.A.
                               </span>
                               Global luxury fashion e-commerce
@@ -698,7 +754,7 @@
                           <li class="list-group-item">
                             <p class="text-muted mb-1">
                               <span
-                                class="badge bg-secondary me-1 badge-wrap">Client:
+                                class="badge client-badge bg-secondary me-1 badge-wrap">Client:
                                 CSI
                                 Piemonte S.p.A.</span>
                               Public consortium providing IT services for public
@@ -744,7 +800,7 @@
                           <li class="list-group-item">
                             <p class="text-muted mb-1">
                               <span
-                                class="badge bg-secondary me-1 badge-wrap">Client:
+                                class="badge client-badge bg-secondary me-1 badge-wrap">Client:
                                 Punch Torino S.p.A.</span>
                               Engineering company specialized in automotive
                               systems,
@@ -812,7 +868,7 @@
                           <!--begin::customer-->
                           <li class="list-group-item">
                             <p class="text-muted mb-1">
-                              <span class="badge bg-secondary me-1">Client:
+                              <span class="badge client-badge bg-secondary me-1">Client:
                                 Euronext N.V.</span>
                               A leading European stock exchange operator
                             </p>
@@ -831,7 +887,7 @@
                           <!--begin::customer-->
                           <li class="list-group-item">
                             <p class="text-muted mb-1">
-                              <span class="badge bg-secondary me-1">Client:
+                              <span class="badge client-badge bg-secondary me-1">Client:
                                 Alpitour S.p.A.</span>
                               Italy’s leading travel and tourism group
                             </p>
@@ -873,23 +929,24 @@
                   <!--end::timeline item -->
 
                   <!--begin::timeline item -->
-                  <div class="time-label">
+                  <div class="time-label print-page-break-before">
                     <span class="text-bg-info">June 2017 - April 2022</span>
                   </div>
-                  <div>
+                  <div class="print-avoid-break">
                     <i class="timeline-icon text-bg-info"></i>
                     <div class="timeline-item">
                       <h3 class="timeline-header">
                         <a>
                           Arpanet Italia S.r.l. -
                         </a>
-                        <a href="https://maps.app.goo.gl/1GSGRB7oyHW8kbBG7">
+                        <a href="https://maps.app.goo.gl/1GSGRB7oyHW8kbBG7"
+                          target="_blank">
                           Milan (Italy)
                         </a>
                         &nbsp;Founder, Managing Director and Network Engineer
                       </h3>
 
-                      <div class="timeline-body">
+                      <div class="timeline-body lh-sm">
                         <p class="mb-1 mt-1">
                           Founded and managed a Wireless Internet Service
                           Provider delivering high-speed
@@ -969,7 +1026,7 @@
                         &nbsp; Telecommunications Field Technician
                       </h3>
 
-                      <div class="timeline-body"> <p class="mb-1 mt-1"> My first
+                      <div class="timeline-body lh-sm"> <p class="mb-1 mt-1"> My first
                           job in the ICT field involved providing on-site
                           technical support on public telecommunications
                           infrastructure to ensure customer connectivity. </p>
@@ -1002,7 +1059,7 @@
                         &nbsp; Founder and Owner
                       </h3>
 
-                      <div class="timeline-body"> <p class="mb-1 mt-1"> My first
+                      <div class="timeline-body lh-sm"> <p class="mb-1 mt-1"> My first
                           experience as a tech entrepreneur was running a small
                           IT business focused on: </p> <ul> <li> selling
                             computers and smartphones, along with hardware and
@@ -1030,14 +1087,14 @@
         <!--end::App Content-->
 
         <!--begin::App Content Header-->
-        <div class="app-content-header">
+        <div class="app-content-header print-page-break-before">
           <!--begin::Container-->
           <div class="container-fluid">
 
             <!--begin::Skills Map header-->
             <div class="row">
               <div class="col-12">
-                <h3 class="mb-0">Skills Map</h3>
+                <h3 class="cv-section-title fw-medium mb-0">Skills Map</h3>
               </div>
             </div>
             <!--end::Skills Map header-->
@@ -1047,11 +1104,11 @@
         <!--end::App Content Header-->
 
         <!--begin::App Content-->
-        <div class="app-content mt-1">
+        <div class="app-content skills-map mt-1">
           <!--begin::Container-->
           <div class="container-fluid">
             <!--begin::Skills Map section-->
-            <div class="row">
+            <div class="row lh-sm">
 
               <!--First table on the left-->
               <div class="col-6">
@@ -1365,69 +1422,6 @@
                       </td>
                     </tr>
                   </tbody>
-                  <tbody class="skill-group">
-
-                    <tr class="table-active">
-                      <td colspan="2">
-                        <i class="fa-solid fa-database"></i>
-                        <strong>Database
-                          Infrastructure</strong></td>
-                    </tr>
-                    <tr class="align-middle">
-                      <td>MariaDB</td>
-                      <td>
-                        <div class="progress progress-xs">
-                          <div class="progress-bar bg-primary"
-                            style="width: 70%"></div>
-                        </div>
-                      </td>
-                    </tr>
-                    <tr class="align-middle">
-                      <td>PostgreSQL</td>
-                      <td>
-                        <div class="progress progress-xs">
-                          <div class="progress-bar bg-primary"
-                            style="width: 70%"></div>
-                        </div>
-                      </td>
-                    </tr>
-                    <tr class="align-middle">
-                      <td>MySQL</td>
-                      <td>
-                        <div class="progress progress-xs">
-                          <div class="progress-bar bg-primary"
-                            style="width: 70%"></div>
-                        </div>
-                      </td>
-                    </tr>
-                    <tr class="align-middle">
-                      <td>MongoDB</td>
-                      <td>
-                        <div class="progress progress-xs">
-                          <div class="progress-bar bg-primary"
-                            style="width: 75%"></div>
-                        </div>
-                      </td>
-                    </tr>
-                    <tr class="align-middle">
-                      <td>DynamoDB</td>
-                      <td>
-                        <div class="progress progress-xs">
-                          <div class="progress-bar bg-primary"
-                            style="width: 75%"></div>
-                        </div>
-                      </td>
-                    </tr>
-                    <tr class="align-middle">
-                      <td>InfluxDB</td>
-                      <td>
-                        <div class="progress progress-xs">
-                          <div class="progress-bar bg-primary"
-                            style="width: 75%"></div>
-                        </div>
-                      </td>
-                    </tr>
-                  </tbody>
                 </table>
               </div>
 
@@ -1696,6 +1690,69 @@
                       </td>
                     </tr>
                   </tbody>
+                  <tbody class="skill-group">
+
+                    <tr class="table-active">
+                      <td colspan="2">
+                        <i class="fa-solid fa-database"></i>
+                        <strong>Database
+                          Infrastructure</strong></td>
+                    </tr>
+                    <tr class="align-middle">
+                      <td>MariaDB</td>
+                      <td>
+                        <div class="progress progress-xs">
+                          <div class="progress-bar bg-primary"
+                            style="width: 70%"></div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr class="align-middle">
+                      <td>PostgreSQL</td>
+                      <td>
+                        <div class="progress progress-xs">
+                          <div class="progress-bar bg-primary"
+                            style="width: 70%"></div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr class="align-middle">
+                      <td>MySQL</td>
+                      <td>
+                        <div class="progress progress-xs">
+                          <div class="progress-bar bg-primary"
+                            style="width: 70%"></div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr class="align-middle">
+                      <td>MongoDB</td>
+                      <td>
+                        <div class="progress progress-xs">
+                          <div class="progress-bar bg-primary"
+                            style="width: 75%"></div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr class="align-middle">
+                      <td>DynamoDB</td>
+                      <td>
+                        <div class="progress progress-xs">
+                          <div class="progress-bar bg-primary"
+                            style="width: 75%"></div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr class="align-middle">
+                      <td>InfluxDB</td>
+                      <td>
+                        <div class="progress progress-xs">
+                          <div class="progress-bar bg-primary"
+                            style="width: 75%"></div>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
                 </table>
               </div>
 
@@ -1707,14 +1764,14 @@
         <!--end::App Content-->
 
         <!--begin::App Content Header-->
-        <div class="app-content-header">
+        <div class="app-content-header print-page-break-before">
           <!--begin::Container-->
           <div class="container-fluid">
 
             <!--begin::Education header-->
             <div class="row">
               <div class="col-12">
-                <h3 class="mt-3">Education</h3>
+                <h3 class="cv-section-title fw-medium mt-3">Education</h3>
               </div>
             </div>
             <!--end::Education header-->
@@ -1839,52 +1896,46 @@
             <!--end::Education section-->
 
             <!--begin::Interests section-->
-            <div class="row print-page-break-before">
+            <div class="row">
               <div class="col-12">
                 <div class="card card-primary card-outline">
-                  <div class="card-header">
-                    <h3 class="card-title mb-0">Interests</h3>
+                  <div class="card-header py-1">
+                    <h3 class="card-title cv-section-title fw-medium mb-0">Interests</h3>
                   </div>
 
-                  <div class="card-body">
-                    <p>I'm particularly interested in emerging technologies and
+                  <div class="card-body lh-sm py-2">
+                    <p class="mb-1">I'm particularly interested in emerging technologies and
                       personal tech projects.</p>
 
-                    <ul>
+                    <ul class="mb-1">
                       <li>
-                        <strong>Blockchain technology</strong>
-                        <p class="text-muted mb-2">
-                          I follow the evolution of blockchain technology, with
-                          a particular interest
-                          in practical applications beyond cryptocurrencies.
-                        </p>
+                        <strong>Blockchain technology</strong> &mdash;
+                        I follow the evolution of blockchain technology, with
+                        a particular interest
+                        in practical applications beyond cryptocurrencies.
                       </li>
 
                       <li>
-                        <strong>IoT</strong>
-                        <p class="text-muted">
-                          I work on personal IoT projects using Home Assistant
-                          for home automation
-                          and for indoor and outdoor growing systems.
-                          <br>
-                          These include environmental and soil monitoring, smart
-                          irrigation
-                          and indoor cultivation setups.
-                        </p>
+                        <strong>IoT</strong> &mdash;
+                        I work on personal IoT projects using Home Assistant
+                        for home automation
+                        and for indoor and outdoor growing systems.
+                        These include environmental and soil monitoring, smart
+                        irrigation
+                        and indoor cultivation setups.
                       </li>
                     </ul>
 
-                    <p>
+                    <p class="mb-1">
                       I enjoy traveling, meeting new people and learning from
                       different experiences
                       and perspectives.
                     </p>
 
-                    <p>
+                    <p class="mb-0">
                       I've been playing guitar since I was a teenager and I
                       enjoy riding motorcycles,
                       especially on challenging roads and tracks.
-                      <br>
                       Basketball is another major passion of mine.
                     </p>
                   </div>
@@ -1904,7 +1955,7 @@
 
       <!--begin::Footer-->
       <footer class="app-footer">
-        <div class="float-end d-none d-sm-inline">Last update: 2026-12-09</div>
+        <div class="float-end d-none d-sm-inline">Last update: 2026-12-19</div>
       </footer>
       <!--end::Footer-->
 
