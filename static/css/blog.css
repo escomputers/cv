@@ -13,6 +13,16 @@ h1, h2, h3, h4, h5, h6 {
   font-family: "Playfair Display", Georgia, "Times New Roman", serif/*rtl:Amiri, Georgia, "Times New Roman", serif*/;
 }
 
+/* Match the body typeface while preserving each section's heading size. */
+.cv-section-title {
+  font-family: var(--bs-body-font-family);
+}
+
+/* Center the smaller client badges against the adjacent description. */
+.client-badge {
+  vertical-align: 2px;
+}
+
 .flex-auto {
   flex: 0 0 auto;
 }
